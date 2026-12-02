@@ -1,0 +1,19 @@
+name: Board check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  board:
+    name: Lint TASKS.md
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Check the shared task board
+        run: python3 tools/check_board.py TASKS.md
